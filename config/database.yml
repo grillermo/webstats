@@ -1,0 +1,17 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: webstats_development
+
+test:
+  <<: *default
+  database: webstats_test
+
+production:
+  <<: *default
+  database: webstats_production
+  url: <%= ENV["DATABASE_URL"] %>
