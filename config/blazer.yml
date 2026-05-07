@@ -1,0 +1,15 @@
+data_sources:
+  main:
+    url: <%= ENV["DATABASE_URL"] || "postgres://localhost/webstats_#{Rails.env}" %>
+    smart_variables:
+      new_query: true
+    cache: 60
+    audit: true
+
+  # Example client data source — uncomment and set env var:
+  # client_a:
+  #   url: <%= ENV["CLIENT_A_DATABASE_URL"] %>
+  #   read_only: true
+  #   cache: 60
+
+audit: true
