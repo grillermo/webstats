@@ -37,15 +37,20 @@ Devise `User` model with minimal modules:
 
 No registration, no password recovery, no confirmation. Users created via seed or Rails console.
 
+Routes: `devise_for :users, skip: [:registrations, :passwords]`
+
 Blazer routes gated by `authenticate :user` block.
+
+Seed file: creates a default admin user with credentials from `ADMIN_EMAIL` and `ADMIN_PASSWORD` environment variables.
 
 ## Blazer Configuration
 
 Mounted at `/blazer` behind Devise auth.
 
-`config/blazer.yml` with static data sources:
-- Primary: local webstats database
-- Client apps: hardcoded connection strings per environment in YAML
+`config/blazer.yml` with static data sources using ERB for credentials:
+- Primary: local webstats database (uses `DATABASE_URL` or Rails database config)
+- Client apps: connection strings via ERB/environment variables (e.g., `url: <%= ENV["CLIENT_A_DATABASE_URL"] %>`)
+- Adding a new client requires editing `blazer.yml` and setting the corresponding env var
 
 Audit logging enabled (`Blazer.audit = true`).
 
@@ -55,7 +60,7 @@ Audit logging enabled (`Blazer.audit = true`).
 
 Checks:
 1. **Database:** `ActiveRecord::Base.connection.execute("SELECT 1")`
-2. **Outbound connectivity:** HTTP HEAD request to `https://google.com` (timeout: 5s)
+2. **Outbound connectivity:** HTTP HEAD request to `https://google.com` via stdlib `Net::HTTP` (timeout: 5s)
 
 Response:
 - `200 OK` with JSON `{ "status": "ok", "checks": { "database": "ok", "outbound": "ok" } }`
@@ -64,15 +69,16 @@ Response:
 ## Background Jobs
 
 Solid Queue with PostgreSQL backend:
+- Install via `bin/rails solid_queue:install`, then ensure migrations target primary database
 - Configured in `config/solid_queue.yml`
-- Migrations in primary `db/migrate/`
 - `config.active_job.queue_adapter = :solid_queue`
 
 ## Caching
 
 Solid Cache with PostgreSQL backend:
+- Install via `bin/rails solid_cache:install`, then ensure migrations target primary database
+- Configured in `config/solid_cache.yml`
 - `config.cache_store = :solid_cache_store`
-- Migrations in primary `db/migrate/`
 
 ## Testing
 
@@ -80,7 +86,7 @@ RSpec replaces Minitest:
 - `rspec-rails`, `factory_bot_rails`, `shoulda-matchers`
 - Request specs for `/health`
 - Model spec for `User`
-- Database cleaner strategy in `rails_helper.rb`
+- Use `use_transactional_fixtures = true` (no `database_cleaner` gem needed)
 
 ## Git Configuration
 
@@ -93,6 +99,9 @@ RSpec replaces Minitest:
 - `node_modules/`
 - `/storage`
 - `*.pid`
+- `master.key`
+- `config/credentials/*.key`
+- `/public/assets`
 
 `.ruby-version` file: `3.4.7`
 
@@ -107,6 +116,7 @@ webstats/
 │   ├── database.yml
 │   ├── blazer.yml
 │   ├── solid_queue.yml
+│   ├── solid_cache.yml
 │   └── routes.rb
 ├── app/
 │   ├── controllers/
