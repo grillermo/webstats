@@ -40,6 +40,7 @@ gem "devise"
 gem "solid_queue"
 gem "solid_cache"
 gem "blazer"
+gem "dotenv-rails", groups: [:development, :test]
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -67,3 +68,5 @@ group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
 end
+
+gem "ahoy_matey", "~> 5.5"

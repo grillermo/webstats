@@ -6,4 +6,12 @@ Rails.application.routes.draw do
   end
 
   get "/health", to: "health#show"
+
+  namespace :api do
+    namespace :v1 do
+      get :openapi, to: "openapi#show", defaults: { format: :yaml }
+      resources :visits, only: [:create]
+      resources :events, only: [:create]
+    end
+  end
 end

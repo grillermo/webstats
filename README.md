@@ -1,24 +1,19 @@
-# README
+# Webstats Ahoy Ingestion API
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## OpenAPI Specification
 
-Things you may want to cover:
+- Endpoint: `GET /api/v1/openapi.yaml`
+- Local URL: `http://localhost:3000/api/v1/openapi.yaml`
+- Source file: `config/openapi/v1.yaml`
 
-* Ruby version
+## Authentication
 
-* System dependencies
+Create endpoints are protected with bearer token auth.
 
-* Configuration
+- Header: `Authorization: Bearer <token>`
+- Env var: `API_INGEST_TOKEN`
 
-* Database creation
+## Ingestion Endpoints
 
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+- `POST /api/v1/visits`
+- `POST /api/v1/events`
